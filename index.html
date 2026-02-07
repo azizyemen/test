@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج فتح حساب آجل | شركة الخليفي للتجارة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-area">
+                <!-- Logo Image -->
+                <div class="logo-container">
+                    <img src="logo.png" alt="شركة الخليفي للتجارة - Alkhalifi Trading Co." class="company-logo">
+                </div>
+            </div>
+            <div class="header-title">
+                <h2>طلب فتح حساب تسهيلات ائتمانية (آجل)</h2>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro-card">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-file-signature"></i>
+            </div>
+            <h3>مرحباً بكم</h3>
+            <p>نقدر اهتمامكم بالتعامل معنا. يرجى تعبئة النموذج أدناه بدقة ليتسنى لنا دراسة طلبكم وفتح الحساب في أسرع وقت
+                ممكن.</p>
+        </section>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+            <div class="step-indicators">
+                <div class="step-circle active" data-step="1">1</div>
+                <div class="step-circle" data-step="2">2</div>
+                <div class="step-circle" data-step="3">3</div>
+                <div class="step-circle" data-step="4">4</div>
+            </div>
+        </div>
+
+        <form id="accountForm" novalidate action="https://formsubmit.co/aziz.ye@gmail.com" method="POST"
+            enctype="multipart/form-data" target="_blank">
+            <!-- Formsubmit.co Configuration -->
+            <input type="hidden" name="_subject" value="طلب فتح حساب جديد - شركة الخليفي">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
+            <!-- Step 1: Company Info -->
+            <div class="form-step active" id="step1">
+                <div class="step-header">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <h3>بيانات المنشأة</h3>
+                </div>
+
+                <div class="grid-2">
+                    <div class="floating-label-group">
+                        <input type="text" id="companyName" name="companyName" required placeholder=" "
+                            class="floating-input">
+                        <label for="companyName">اسم المنشأة التجاري *</label>
+                    </div>
+                    <div class="floating-label-group">
+                        <input type="text" id="crNumber" name="crNumber" required placeholder=" " pattern="[0-9]+"
+                            class="floating-input">
+                        <label for="crNumber">رقم السجل التجاري *</label>
+                    </div>
+                    <div class="floating-label-group">
+                        <input type="text" id="vatNumber" name="vatNumber" required placeholder=" " pattern="[0-9]+"
+                            class="floating-input">
+                        <label for="vatNumber">الرقم الضريبي *</label>
+                    </div>
+                    <div class="floating-label-group">
+                        <input type="text" id="city" name="city" required placeholder=" " class="floating-input">
+                        <label for="city">المدينة *</label>
+                    </div>
+                    <div class="floating-label-group full-width">
+                        <input type="text" id="address" name="address" placeholder=" " class="floating-input">
+                        <label for="address">العنوان الوطني / العنوان المسجل</label>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <div></div> <!-- Spacer -->
+                    <button type="button" class="btn-next" onclick="nextStep(1)">التالي <i
+                            class="fa-solid fa-arrow-left"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 2: Contact Person -->
+            <div class="form-step" id="step2">
+                <div class="step-header">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <h3>بيانات المسؤول / المدير العام</h3>
+                </div>
+
+                <div class="grid-2">
+                    <div class="floating-label-group">
+                        <input type="text" id="contactName" name="contactName" required placeholder=" "
+                            class="floating-input">
+                        <label for="contactName">الاسم الكامل *</label>
+                    </div>
+                    <div class="floating-label-group">
+                        <input type="text" id="contactRole" name="contactRole" placeholder=" " class="floating-input">
+                        <label for="contactRole">المسمى الوظيفي</label>
+                    </div>
+                    <div class="floating-label-group">
+                        <input type="tel" id="contactPhone" name="contactPhone" required placeholder=" "
+                            pattern="05[0-9]{8}" class="floating-input">
+                        <label for="contactPhone">رقم الجوال *</label>
+                        <small class="hint">يجب أن يبدأ بـ 05 ويتكون من 10 أرقام</small>
+                    </div>
+                    <div class="floating-label-group">
+                        <input type="email" id="contactEmail" name="contactEmail" required placeholder=" "
+                            class="floating-input">
+                        <label for="contactEmail">البريد الإلكتروني *</label>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button type="button" class="btn-prev" onclick="prevStep(2)"><i class="fa-solid fa-arrow-right"></i>
+                        السابق</button>
+                    <button type="button" class="btn-next" onclick="nextStep(2)">التالي <i
+                            class="fa-solid fa-arrow-left"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3: Financial/Bank Info -->
+            <div class="form-step" id="step3">
+                <div class="step-header">
+                    <i class="fa-solid fa-money-check-dollar"></i>
+                    <h3>البيانات المالية & المشتريات</h3>
+                </div>
+
+                <div class="grid-2">
+                    <div class="floating-label-group">
+                        <input type="text" id="businessActivity" name="businessActivity" placeholder=" "
+                            class="floating-input">
+                        <label for="businessActivity">طبيعة النشاط</label>
+                    </div>
+                    <div class="floating-label-group">
+                        <select id="expectedPurchase" name="expectedPurchase" class="floating-input" required>
+                            <option value="" disabled selected></option>
+                            <option value="low">أقل من 100,000</option>
+                            <option value="medium">100,000 - 500,000</option>
+                            <option value="high">500,000 - 1,000,000</option>
+                            <option value="vip">أكثر من 1,000,000</option>
+                        </select>
+                        <label for="expectedPurchase">المشتريات السنوية المتوقعة (ريال)</label>
+                    </div>
+                    <div class="floating-label-group">
+                        <input type="text" id="bankName" name="bankName" placeholder=" " class="floating-input">
+                        <label for="bankName">اسم البنك (للحوالات)</label>
+                    </div>
+                    <div class="floating-label-group">
+                        <input type="text" id="iban" name="iban" placeholder=" " dir="ltr" class="floating-input"
+                            style="text-align: right;">
+                        <label for="iban">رقم الآيبان (IBAN)</label>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button type="button" class="btn-prev" onclick="prevStep(3)"><i class="fa-solid fa-arrow-right"></i>
+                        السابق</button>
+                    <button type="button" class="btn-next" onclick="nextStep(3)">التالي <i
+                            class="fa-solid fa-arrow-left"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 4: Attachments & Submit -->
+            <div class="form-step" id="step4">
+                <div class="step-header">
+                    <i class="fa-solid fa-paperclip"></i>
+                    <h3>المرفقات والإقرار</h3>
+                </div>
+
+                <div class="attachments-grid">
+                    <div class="file-upload-box">
+                        <input type="file" id="crFile" name="crFile" accept=".pdf,.jpg,.png" required>
+                        <div class="upload-label">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>صورة السجل التجاري *</span>
+                        </div>
+                        <div class="file-info" id="crFileInfo">لم يتم اختيار ملف</div>
+                    </div>
+                    <div class="file-upload-box">
+                        <input type="file" id="vatFile" name="vatFile" accept=".pdf,.jpg,.png" required>
+                        <div class="upload-label">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>شهادة الضريبة *</span>
+                        </div>
+                        <div class="file-info" id="vatFileInfo">لم يتم اختيار ملف</div>
+                    </div>
+                </div>
+
+                <div class="declaration-box">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="terms" required>
+                        <span class="checkmark"></span>
+                        <span class="text">أقر أنا المفوض عن المنشأة بصحة البيانات أعلاه وأوافق على الشروط والأحكام
+                            الخاصة بفتح حساب الآجل لدى شركة الخليفي للتجارة.</span>
+                    </label>
+                </div>
+
+                <div class="step-actions">
+                    <button type="button" class="btn-prev" onclick="prevStep(4)"><i class="fa-solid fa-arrow-right"></i>
+                        السابق</button>
+                    <button type="submit" class="btn-submit">
+                        <span>إرسال الطلب</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <footer class="main-footer">
+        <p>جميع الحقوق محفوظة &copy; 2024 شركة الخليفي للتجارة</p>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3>تم استلام طلبك بنجاح!</h3>
+            <p>شكراً لتعاملكم مع شركة الخليفي للتجارة.<br>سيقوم فريق المبيعات بمراجعة طلبكم والتواصل معكم قريباً.</p>
+            <button id="closeModal" class="btn-primary">حسناً</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
